@@ -3,7 +3,7 @@
 **Bursa Teknik Üniversitesi**  
 Mühendislik ve Doğa Bilimleri Fakültesi — Bilgisayar Mühendisliği Bölümü  
 **Ders:** Algoritma Analizi ve Tasarımı
-**Hazırlayan:** Madina Yusupova  -24360859922
+**Hazırlayan:** Madina Yusupova - 24360859922
 
 ---
 
@@ -30,3 +30,39 @@ algoritma-analizi-arama-veri-yapilari/
 ├── benchmark_results.csv   # Deneysel ölçüm sonuçları ve teorik oran tablosu
 ├── plots/                  # Süre - n performans grafikleri (PNG, 300 DPI)
 └── README.md
+
+
+## Kurulum ve Çalıştırma
+
+### 1. Gereksinimler
+Grafik çizimi için `matplotlib` kütüphanesi gereklidir:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install matplotlib
+```
+
+### 2. Doğrulama Testlerini Çalıştırma
+50 farklı rastgele anahtar kümesi üzerinde tüm yapıların doğruluğunu ve AVL denge koşulunu test eder:
+```bash
+python3 test_structures.py
+```
+
+### 3. Deneysel Ölçümleri ve Grafikleri Üretme
+$n = 1.000$ ile $n = 1.000.000$ arasındaki boyutlarda (artan sıralı BST için $n \le 20.000$) 5 tekrarlı ölçümleri çalıştırır, `benchmark_results.csv` ve `plots/` içerisindeki grafikleri oluşturur:
+```bash
+python3 benchmark.py
+```
+
+### 4. Gerçek Hayat Uygulaması (370.105 Sözcük)
+Açık kaynaklı sözlük veri kümesini indirir, 4 veri yapısına yükler ve 5.000 arama sorgusunun süresini karşılaştırır:
+```bash
+python3 real_world_app.py
+```
+
+---
+
+## Özet Deneysel Bulgular
+
+* **Artan Sıralı Girdi Kırılması:** Klasik `BST`, $n = 20.000$ artan sıralı elemanda yüksekliği $20.000$ olan bağlı listeye dönüşmüş (100.000 sorgu: `19.11 sn`), `AVL` ağacı ise $n = 1.000.000$ elemanda dahi yüksekliğini `20.0` seviyesinde tutarak aramayı `0.11 sn` sürede tamamlamıştır.
+* **Gerçek Hayat Sözlük Testi (370.105 kelime, 5.000 sorgu):** `HashTable` (`0.00174 sn`), `AVL` (`0.00343 sn`), `BST` (`0.00415 sn`) ve `SortedArray` (`0.00539 sn`) ile en yüksek arama hızına ulaşmıştır.
